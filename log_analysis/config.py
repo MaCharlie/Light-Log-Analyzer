@@ -19,6 +19,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """
     load configuration from .env file
+    This Settings configures the default configurations.
 
     Priorities: explicit calling > .env > default values(in this setting)
     """
@@ -29,12 +30,13 @@ class Settings(BaseSettings):
         extra="ignore",  # 忽略与本 Settings 无关的环境变量，避免启动失败
     )
 
-    # CloudWatch API 所在区域；须与 Log Group 实际所在 Region 一致
+    # CloudWatch API located region；must be the same with the region of log group
     aws_region: str = "ap-northeast-1"
 
+    # default IAM profile name for boto3 session; if not set, boto3 will use default profile
     profile_name: str = "log-analyzer-dev"
 
-    # 默认查询的 Log Group；也可在每次 LogQuery 里显式传入覆盖
+    # default Log Group
     cw_log_group: str = "/apps/light-log-analyzer/dev"
 
     # Insights 异步查询：轮询总超时（秒）。超时后会 stop_query 并抛 LogBackendError
